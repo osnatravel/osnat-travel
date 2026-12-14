@@ -5,12 +5,12 @@ This notes file is not linked from the page, and no credit lines are shown on th
 ## Destination photo
 
 1. img/hero.jpg and the background of og.jpg
-   - Subject: Old Town Market Square (Rynek Główny) in Kraków, with the Cloth Hall (Sukiennice) and the Town Hall Tower. The photograph is of the city, not of the hotel.
-   - Source: Wikimedia Commons, 2019-07-06 Old Town Market Square in Kraków.jpg (https://commons.wikimedia.org/wiki/File:2019-07-06_Old_Town_Market_Square_in_Krak%C3%B3w.jpg)
-   - Author: Maksym Kozlenko
+   - Subject: St. Mary's Basilica (Bazylika Mariacka) in Kraków at sunset, seen from the Cloth Hall, with the Old Town rooftops. The photograph is of the city, not of the hotel.
+   - Source: Wikimedia Commons, Bazylika Mariacka o zachodzie.jpg (https://commons.wikimedia.org/wiki/File:Bazylika_Mariacka_o_zachodzie.jpg)
+   - Author: Marcin Daddy
    - License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-   - Date: 6 July 2019
-   - Changes: resized and compressed, slightly brightened and saturated; a wide crop of the same photograph is used as the Open Graph background. No snow is visible in this photo.
+   - Date: 19 July 2022
+   - Changes: compressed, slightly brightened, contrasted and saturated. The hero uses the photograph as a cover image, positioned to keep the spire in view. For the Open Graph image, the same photograph is placed on the left and right sides of the 1200×630 background, with a softly blurred copy of it filling the center behind the text panel, so the basilica remains visible beside the text.
 
 ## Hotel photos (dedicated folder hotels/saski-krakow/)
 

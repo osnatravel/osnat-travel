@@ -82,14 +82,32 @@ bdi{white-space:nowrap}
 .hot button.ph-btn{cursor:pointer}
 .hot .main-ph,.hot button.ph-btn{max-width:480px}
 @media(max-width:600px){.hot .main-ph,.hot button.ph-btn{max-width:330px}}
+
+/* hero-upgrade 16.12.2026: destination photo on top, details below, nothing over the photo */
+.pg-deal .hero.hero-stack{display:block!important;margin:0!important;max-width:none!important;width:100%!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;background:transparent!important;color:#0B1F3A!important;overflow:visible!important}
+.hero-stack .hero-photo{position:relative;width:100%;overflow:hidden;background:#F3EEE3;line-height:0}
+.hero-stack .hero-photo .hero-img{display:block;width:100%;height:auto}
+.hero-stack .hero-photo .hero-bg{display:none}
+.hero-stack .hero-info{max-width:760px;margin:0 auto;padding:26px 18px 4px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#0B1F3A}
+.pg-deal .hero.hero-stack h1{color:#0B1F3A!important;text-shadow:none!important;font-size:clamp(2.3rem,6vw,3.8rem)!important;line-height:1.08!important;margin:12px 0 0!important}
+.pg-deal .hero.hero-stack h1 .grad{background:linear-gradient(90deg,#B8862B,#D9A441,#0E9F96)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:none!important}
+.pg-deal .hero.hero-stack .vn-eyebrow{display:inline-block;background:rgba(14,159,150,.08)!important;color:#0E9F96!important;border:1px solid rgba(14,159,150,.35)!important;box-shadow:none!important;text-shadow:none!important}
+.pg-deal .hero.hero-stack .sub{color:#4A5A70!important;text-shadow:none!important;font-weight:400!important;font-size:clamp(1rem,2.4vw,1.2rem)!important;margin-top:12px!important;line-height:1.55}
+.pg-deal .hero.hero-stack .sub-bottom{padding-left:0!important;margin-top:12px!important}
+@media(max-width:600px){
+.pg-deal .hero.hero-stack{padding:0!important;width:100%!important;margin:0!important}
+.hero-stack .hero-info{padding:20px 14px 0}
+.pg-deal .hero.hero-stack h1{font-size:clamp(2.1rem,9.4vw,2.7rem)!important}
+}
 </style>
 </head>
 <body class="pg-deal" data-depart="2027-03-07">
-<section class="hero">
-<div class="logo"><img alt="OSNAT TRAVEL AGENCY" src="/assets/logo.png"/></div>
-<div>
+<section class="hero hero-stack">
+<div class="hero-photo"><img alt="בניין הפרלמנט בבודפשט על נהר הדנובה" class="hero-img" src="img/hero.jpg"/></div>
+<div class="hero-info">
 <p class="vn-eyebrow">HUNGARY · BUDAPEST</p>
 <h1>בודפשט <span class="grad">במרץ</span></h1>
+<div class="sub sub-bottom">5 ימים, 4 לילות<span data-exp="date"> · <bdi>7–11.3.2027</bdi></span><br/>טיסות <bdi class="en" dir="ltr">Israir</bdi> ישירות + מלון <bdi class="en" dir="ltr">Hilton Budapest</bdi> + ארוחת בוקר</div>
 <div class="price vn-pb" data-exp="price">
 <span class="pb-tag">מקומות מוגבלים!</span>
 <p class="pb-k">PRICE PER PERSON</p>
@@ -105,7 +123,6 @@ bdi{white-space:nowrap}
 <p class="vn-exp-t">לתאריכים ומחיר עדכניים – צרו קשר בוואטסאפ</p>
 <a class="vn-exp-wa" href="https://wa.me/972506413749?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%A8%D7%99%D7%9B%D7%99%D7%9D%20%D7%95%D7%9E%D7%97%D7%99%D7%A8%20%D7%A2%D7%93%D7%9B%D7%A0%D7%99%D7%99%D7%9D%20%D7%9C%D7%97%D7%91%D7%99%D7%9C%D7%94%3A%20%D7%91%D7%95%D7%93%D7%A4%D7%A9%D7%98%20%E2%80%93%20Hilton%20Budapest" rel="noopener" target="_blank">דברו איתנו בוואטסאפ</a>
 </aside>
-<div class="sub sub-bottom">5 ימים, 4 לילות<span data-exp="date"> · <bdi>7–11.3.2027</bdi></span><br/>טיסות <bdi class="en" dir="ltr">Israir</bdi> ישירות + מלון <bdi class="en" dir="ltr">Hilton Budapest</bdi> + ארוחת בוקר</div>
 </div>
 </section>
 <main class="wrap">

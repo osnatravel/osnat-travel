@@ -326,6 +326,12 @@ html.sa,html.sa body{height:var(--app-h)}
 html.sa #slider-wrapper{bottom:auto;height:var(--app-h)}
 html.sa .bottom-nav{bottom:auto;top:var(--app-h);transform:translateY(-100%)}
 html.sa #nav-dots{bottom:auto;top:calc(var(--app-h) - var(--bottom-h) - 18px);transform:translate(-50%,-100%)}
+.today-btn{display:inline-flex;align-items:center;gap:.45rem;margin:0 auto .8rem;padding:.5rem 1.15rem;border-radius:999px;
+  border:1px solid rgba(245,215,142,.75);background:linear-gradient(135deg,#B8862B,#D9A441 55%,#0E9F96);color:#fff;
+  font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.today-btn .dot{width:8px;height:8px;border-radius:50%;background:#5FF0E3;box-shadow:0 0 0 3px rgba(95,240,227,.3)}
+.day-block.is-today{background:rgba(184,134,43,.08);border:1px solid rgba(184,134,43,.5);border-radius:14px;padding:.7rem .8rem}
+.today-tag{display:inline-block;margin-inline-start:.4rem;padding:.1rem .55rem;border-radius:999px;background:#0E9F96;color:#fff;font-size:.75rem;vertical-align:middle}
 </style>
 <script>
 (function(){var d=document.documentElement;
@@ -1493,6 +1499,34 @@ function updateCountdown(){
 setInterval(updateCountdown,1000);
 updateCountdown();
 setupSlider();
+/* open on today's slide (Bangkok time) */
+(function(){
+  const MONTHS={11:"בנובמבר",12:"בדצמבר"};
+  function today(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date());
+    const g=t=>+p.find(x=>x.type===t).value;return {d:g("day"),m:g("month"),y:g("year")};}
+  function slideFor(t){if(t.y!==2026)return 0;const k=t.m*100+t.d;
+    if(k===1129)return 1;if(k>=1130&&k<=1205)return 3;if(k>=1206&&k<=1210)return 4;if(k>=1211&&k<=1212)return 5;
+    if(k===1213)return 6;if(k>=1214&&k<=1217)return 7;if(k>=1218&&k<=1219)return 8;if(k===1220)return 9;if(k===1221)return 10;return 0;}
+  function findDay(t){const pre=t.d+" "+(MONTHS[t.m]||"");
+    for(const h of document.querySelectorAll('.modal[id^="modal-days-"] .day-block h4')){if(h.textContent.trim().startsWith(pre))return h;}return null;}
+  let shown="";
+  function apply(){const t=today(),key=t.y+"-"+t.m+"-"+t.d;if(key===shown)return;shown=key;
+    document.querySelectorAll(".today-btn").forEach(b=>b.remove());
+    document.querySelectorAll(".day-block.is-today").forEach(b=>b.classList.remove("is-today"));
+    document.querySelectorAll(".today-tag").forEach(b=>b.remove());
+    const i=slideFor(t);if(!i)return;
+    const h=findDay(t);
+    if(h){const blk=h.closest(".day-block"),modal=h.closest(".modal");blk.classList.add("is-today");
+      const tag=document.createElement("span");tag.className="today-tag";tag.textContent="היום";h.appendChild(tag);
+      const host=slides[i].querySelector(".animate-element");
+      if(host){const b=document.createElement("button");b.type="button";b.className="today-btn";
+        b.innerHTML='<span class="dot"></span>מה עושים היום · '+t.d+"."+t.m;
+        b.addEventListener("click",()=>{openModal(modal.id);setTimeout(()=>blk.scrollIntoView({block:"start",behavior:"smooth"}),80);});
+        const dl=host.querySelector(".dates-line");if(dl)dl.after(b);else host.prepend(b);}}
+    goToSlide(i);}
+  apply();
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")apply();});
+})();
 
 function openModal(id){
   const m=document.getElementById(id);

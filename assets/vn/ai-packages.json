@@ -3,6 +3,27 @@
   "checked": "2026-11-23",
   "packages": [
     {
+      "slug": "prague-weekend-feb",
+      "url": "/prague-weekend-feb/",
+      "title": "סופ״ש בפראג, צ׳כיה",
+      "country": "צ׳כיה",
+      "depart": "2027-02-05",
+      "dates": "05–08.02.2027",
+      "nights": 3,
+      "bullets": [
+        "טיסות ישירות ארקיע · תיק אישי",
+        "Four Points Flex by Sheraton Prague Muzeum ⭐4",
+        "ארוחת בוקר"
+      ],
+      "price": "1,645 ₪",
+      "priceNote": "לאדם (בהרכב זוגי)",
+      "pricePair": "3,290 ₪ לזוג",
+      "pp": 1645,
+      "img": "/prague-weekend-feb/img/hero.jpg",
+      "vibe": [],
+      "holiday": ""
+    },
+    {
       "slug": "milan-valentine",
       "url": "/milan-valentine/",
       "title": "יום האהבה במילאנו",

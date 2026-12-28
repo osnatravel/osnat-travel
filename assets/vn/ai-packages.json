@@ -112,30 +112,6 @@
       "holiday": ""
     },
     {
-      "slug": "cyprus-hanukkah",
-      "url": "/cyprus-hanukkah/",
-      "title": "חנוכה בקפריסין",
-      "country": "קפריסין",
-      "depart": "2026-12-08",
-      "dates": "8–11.12.2026",
-      "nights": 3,
-      "bullets": [
-        "טיסות ישירות ארקיע + מזוודה",
-        "Atlantica Miramare Beach ⭐4",
-        "ארוחת בוקר"
-      ],
-      "price": "1,625 ₪",
-      "priceNote": "לאדם",
-      "pricePair": "3,250 ₪ לזוג",
-      "pp": 1625,
-      "img": "/cyprus-hanukkah/img/hero.jpg",
-      "vibe": [
-        "sea",
-        "sun"
-      ],
-      "holiday": "hanukkah"
-    },
-    {
       "slug": "batumi-wyndham-jan",
       "url": "/batumi-wyndham-jan/",
       "title": "באטומי, גאורגיה",
@@ -225,103 +201,6 @@
       "img": "/budapest-exe/img/hero.jpg",
       "vibe": [
         "city"
-      ],
-      "holiday": ""
-    },
-    {
-      "slug": "baku-hanukkah",
-      "url": "/baku-hanukkah/",
-      "title": "באקו בחנוכה",
-      "country": "אזרבייג׳ן",
-      "depart": "2026-12-07",
-      "dates": "7–11.12.2026",
-      "nights": 4,
-      "bullets": [
-        "טיסות ישירות ישראייר + טרולי",
-        "Qafqaz Baku City Hotel & Residences ⭐4",
-        "ארוחת בוקר כלולה"
-      ],
-      "price": "2,153 ₪",
-      "priceNote": "לאדם",
-      "pricePair": "4,306 ₪ לזוג",
-      "pp": 2153,
-      "img": "/baku-hanukkah/img/hero-baku-day.jpg",
-      "vibe": [
-        "city"
-      ],
-      "holiday": "hanukkah"
-    },
-    {
-      "slug": "tbilisi",
-      "url": "/tbilisi/",
-      "title": "טביליסי בחנוכה",
-      "country": "גאורגיה",
-      "depart": "2026-12-08",
-      "dates": "8–12.12.2026",
-      "nights": 4,
-      "bullets": [
-        "טיסות ישירות אל על",
-        "Wyndham Grand Tbilisi ⭐5",
-        "ארוחת בוקר כלולה"
-      ],
-      "price": "2,745 ₪",
-      "priceNote": "לאדם",
-      "pricePair": "5,490 ₪ לזוג",
-      "pp": 2745,
-      "img": "/tbilisi/img/79.jpg",
-      "vibe": [
-        "city",
-        "nature"
-      ],
-      "holiday": "hanukkah"
-    },
-    {
-      "slug": "batumi-wyndham",
-      "url": "/batumi-wyndham/",
-      "title": "באטומי, גאורגיה",
-      "country": "גאורגיה",
-      "depart": "2026-12-09",
-      "dates": "9–16.12.2026",
-      "nights": 7,
-      "bullets": [
-        "טיסות ישירות אל על + מזוודה 23 ק״ג וטרולי",
-        "Wyndham Batumi ⭐5",
-        "ארוחת בוקר"
-      ],
-      "price": "2,500 ₪",
-      "priceNote": "לאדם",
-      "pricePair": "בהרכב זוגי",
-      "pp": 2500,
-      "img": "/batumi-wyndham/img/view2.jpg",
-      "vibe": [
-        "sea",
-        "city",
-        "nature"
-      ],
-      "holiday": ""
-    },
-    {
-      "slug": "abu-dhabi",
-      "url": "/abu-dhabi/",
-      "title": "אבו דאבי",
-      "country": "איחוד האמירויות",
-      "depart": "2026-12-17",
-      "dates": "17–21.12.2026",
-      "nights": 4,
-      "bullets": [
-        "טיסות ישירות אתיחאד",
-        "Marriott Hotel Downtown Abu Dhabi ⭐5",
-        "ארוחת בוקר כלולה"
-      ],
-      "price": "3,695 ₪",
-      "priceNote": "לאדם",
-      "pricePair": "7,390 ₪ לזוג",
-      "pp": 3695,
-      "img": "/abu-dhabi/img/12-86.jpg",
-      "vibe": [
-        "sea",
-        "city",
-        "sun"
       ],
       "holiday": ""
     }

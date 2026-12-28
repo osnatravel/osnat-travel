@@ -92,6 +92,13 @@ a{text-decoration:none}
 footer{padding-bottom:150px}
 }
 .gs img.portrait{object-fit:contain;background:#F3EEE3}
+.pg-deal .flt-time{text-align:end}
+@media(max-width:480px){
+.pg-deal .flt-row{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px}
+.pg-deal .flt-lbl{grid-column:1;grid-row:1}
+.pg-deal .flt-place{grid-column:1;grid-row:2}
+.pg-deal .flt-time{grid-column:2;grid-row:1/span 2;align-self:center}
+}
 </style>
 </head>
 <body class="pg-deal" data-depart="2027-03-28">
@@ -179,7 +186,7 @@ footer{padding-bottom:150px}
 </ul>
 <div aria-label="שעות טיסת חזור" class="flt" role="group">
 <div class="flt-row"><span class="flt-lbl">המראה</span><span class="flt-place">פראג</span><span class="flt-time"><bdi>23:45</bdi></span></div>
-<div class="flt-row"><span class="flt-lbl">נחיתה</span><span class="flt-place">תל אביב (נתב״ג)</span><span class="flt-time"><bdi>04:35</bdi> <span style="white-space:nowrap">למחרת (שישי <bdi>02.04</bdi>)</span></span></div>
+<div class="flt-row"><span class="flt-lbl">נחיתה</span><span class="flt-place">תל אביב (נתב״ג)</span><span class="flt-time"><bdi>04:35</bdi><span class="flt-next">למחרת (שישי <bdi>02.04</bdi>)</span></span></div>
 </div>
 <ul>
 <li>נוסעים: 2 מבוגרים</li>

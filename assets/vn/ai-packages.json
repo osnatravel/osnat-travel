@@ -3,6 +3,27 @@
   "checked": "2026-11-23",
   "packages": [
     {
+      "slug": "batumi-welmond-jan",
+      "url": "/batumi-welmond-jan/",
+      "title": "באטומי בחורף, גאורגיה",
+      "country": "גאורגיה",
+      "depart": "2027-01-22",
+      "dates": "22.01–26.01.2027",
+      "nights": 4,
+      "bullets": [
+        "טיסות ישירות · מזוודה 23 ק״ג לכל נוסע",
+        "JRW Welmond Hotel & Casino Batumi ⭐5",
+        "ארוחת בוקר"
+      ],
+      "price": "1,995 ₪",
+      "priceNote": "לאדם (בהרכב זוגי)",
+      "pricePair": "3,990 ₪ לזוג",
+      "pp": 1995,
+      "img": "/batumi-welmond-jan/images/hero.jpg",
+      "vibe": [],
+      "holiday": ""
+    },
+    {
       "slug": "prague-four-points-mar",
       "url": "/prague-four-points-mar/",
       "title": "פראג באביב, צ׳כיה",

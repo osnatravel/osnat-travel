@@ -238,10 +238,7 @@ details.gen[open] summary::after{content:"−"}
 }
 @media(prefers-reduced-motion:reduce){.lc-panel,.lc-toggle .chev{transition:none}}
 
-@media(min-width:861px){
- #legs-details{--flight-width:min(1104px,calc(100vw - 36px));box-sizing:border-box;width:var(--flight-width);margin-left:calc((100% - var(--flight-width))/2);margin-right:calc((100% - var(--flight-width))/2)}
- .legcards{gap:24px}
-}
+
 .lc-badge{white-space:nowrap}
 @media(max-width:360px){.lc-badge{font-size:.75rem;padding:3px 7px}}
 
@@ -267,6 +264,20 @@ details.gen[open] summary::after{content:"−"}
  .photo-card .lc-head h3{font-size:1.5rem}
 }
 @media(prefers-reduced-motion:reduce){.acc-arrow{transition:none}}
+/* Center price and stack destinations */
+.hero-info .hp-grid{display:flex;justify-content:center;align-items:stretch;width:100%}
+.pg-deal .hero .hp-grid .price.vn-pb{margin-left:auto!important;margin-right:auto!important;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.pg-deal .hero .price .pb-amt{display:flex;justify-content:center;align-items:center;width:100%;text-align:center}
+.pg-deal .hero .price .pb-price{display:inline-flex;justify-content:center}
+.pg-deal .hero .price .pb-per{width:100%;text-align:center}
+.pg-deal .hero .price .pb-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;text-align:center;white-space:nowrap}
+.pg-deal .hero .price .pb-chip-price{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.pg-deal .hero .price .pb-wa{text-align:center;justify-content:center;align-self:center}
+#legs-details .legcards{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:760px;margin-left:auto;margin-right:auto;gap:24px}
+#legs-details .lc.photo-card{width:100%;margin-left:auto;margin-right:auto}
+#legs-details .lc-photo{aspect-ratio:16/9;max-height:360px}
+#legs-details .lc-photo img{aspect-ratio:auto;width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){#legs-details .legcards{gap:20px}}
 </style>
 </head>
 <body class="pg-deal" data-depart="2027-02-07">
@@ -278,7 +289,7 @@ details.gen[open] summary::after{content:"−"}
 <div class="price vn-pb rec">
 <div class="pb-amt"><bdi class="pb-price" dir="ltr"><span class="pb-num">12,004</span> <span class="pb-cur">₪</span></bdi></div>
 <div class="pb-per">לזוג (2 מבוגרים, כולל מיסים)</div>
-<span class="pb-chip"><bdi dir="ltr">6,002 ₪</bdi> לאדם</span>
+<span class="pb-chip" dir="rtl"><span class="pb-chip-price" dir="ltr">6,002 ₪</span> לאדם</span>
 <a class="pb-wa" href="https://wa.me/972506413749?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%94%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%98%D7%99%D7%A1%D7%95%D7%AA%20%D7%A1%D7%99%D7%A0%D7%92%D7%A4%D7%95%D7%A8%20%E2%80%93%20%D7%A7%D7%95%D7%A1%D7%9E%D7%95%D7%99%20%E2%80%93%20%D7%A4%D7%95%D7%A7%D7%98%2007%E2%80%9321.02.2027" rel="noopener" target="_blank">לפרטים על הצעת הטיסות בוואטסאפ</a>
 </div>
 </div>

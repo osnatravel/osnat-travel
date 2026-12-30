@@ -240,6 +240,9 @@ details.gen[open] summary::after{content:"−"}
 
 
 .lc-badge{white-space:nowrap}
+.pg-deal .hero .price .chip-stack{direction:rtl}
+.pg-deal .hero .price .price-stack>.chip-variant{direction:rtl}
+.pg-deal .hero .price .chip-variant bdi{direction:ltr;unicode-bidi:isolate}
 @media(max-width:360px){.lc-badge{font-size:.75rem;padding:3px 7px}}
 
 .photo-card .lc-head h3{margin:0 0 4px}
@@ -293,6 +296,20 @@ details.gen[open] summary::after{content:"−"}
  .lc dl{grid-template-columns:max-content minmax(0,1fr);gap:6px 10px}
 }
 .pg-deal .hero .price .usd-price{display:inline-block;direction:ltr;unicode-bidi:isolate;text-align:center;padding:0 4px}
+
+.pg-deal .hero .price .currency-toggle{display:inline-grid;grid-template-columns:1fr 1fr;gap:3px;align-self:center;margin:0 auto 8px;padding:4px;border:1px solid rgba(200,169,107,.75);border-radius:999px;background:#F7F4ED;box-sizing:border-box;max-width:100%;box-shadow:inset 0 1px 3px rgba(11,31,58,.06)}
+.pg-deal .hero .price .currency-toggle button{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:116px;min-height:40px;margin:0;padding:6px 18px;border:1px solid transparent;border-radius:999px;background:transparent;color:#102A43;font:500 .94rem/1.2 Rubik,Arial,sans-serif;white-space:nowrap;cursor:pointer;text-decoration:none;box-shadow:none;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease;touch-action:manipulation}
+.pg-deal .hero .price .currency-toggle button .currency-symbol{font-family:Rubik,Arial,sans-serif;font-weight:600}
+.pg-deal .hero .price .currency-toggle button:hover{background:rgba(14,159,150,.1);color:#0B6F69;border-color:rgba(14,159,150,.3)}
+.pg-deal .hero .price .currency-toggle button[aria-pressed="true"]{background-color:#0B1F3A;color:#fff;border-color:#C8A96B;box-shadow:0 3px 10px rgba(11,31,58,.2)}
+.pg-deal .hero .price .currency-toggle button[aria-pressed="true"] .currency-symbol{color:#F5D78E}
+.pg-deal .hero .price .currency-toggle button:focus-visible{outline:2px solid #0E9F96;outline-offset:2px}
+.pg-deal .hero .price .price-stack{display:inline-grid;grid-template-columns:1fr;align-items:center;justify-items:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap;vertical-align:middle}
+.pg-deal .hero .price .price-stack>span{grid-area:1/1;white-space:nowrap;text-align:center;direction:ltr;unicode-bidi:isolate}
+.pg-deal .hero .price[data-currency="ILS"] .price-stack .cur-usd,
+.pg-deal .hero .price:not([data-currency="ILS"]) .price-stack .cur-ils{visibility:hidden}
+@media(max-width:360px){.pg-deal .hero .price .currency-toggle button{min-width:100px;padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.pg-deal .hero .price .currency-toggle button{transition:none}}
 </style>
 </head>
 <body class="pg-deal" data-depart="2027-02-07">
@@ -301,10 +318,14 @@ details.gen[open] summary::after{content:"−"}
 <div class="hero-info">
 <h1><span class="h1-line">הצעת מחיר <span class="grad">לטיסות</span></span><span class="h1-line h1-route">תל אביב – סינגפור – קוסמוי – פוקט – תל אביב</span></h1>
 <div class="hp-grid" data-exp="price">
-<div class="price vn-pb rec">
-<div class="pb-amt"><span class="pb-price pb-num usd-price" dir="ltr">$3,617</span></div>
+<div class="price vn-pb rec" data-currency="USD">
+<div class="currency-toggle" role="group" aria-label="בחירת מטבע">
+<button type="button" data-set-currency="USD" aria-pressed="true"><span class="currency-symbol" aria-hidden="true">$ </span><span>דולרים</span></button>
+<button type="button" data-set-currency="ILS" aria-pressed="false"><span class="currency-symbol" aria-hidden="true">₪ </span><span>שקלים</span></button>
+</div>
+<div class="pb-amt"><div class="pb-price pb-num usd-price price-stack" dir="ltr"><span class="cur-usd" dir="ltr">$3,617</span><span class="cur-ils" dir="ltr" aria-hidden="true">12,004&nbsp;₪</span></div></div>
 <div class="pb-per"><strong>מחיר כולל לזוג: 2 מבוגרים</strong></div>
-<span class="pb-chip" dir="rtl"><span class="pb-chip-price" dir="ltr">$1,808</span> לאדם</span>
+<span class="pb-chip" dir="rtl"><span class="price-stack chip-stack"><span class="cur-usd chip-variant" dir="rtl"><bdi dir="ltr">$1,808</bdi> לאדם</span><span class="cur-ils chip-variant" dir="rtl" aria-hidden="true"><bdi dir="ltr">6,002&nbsp;₪</bdi> לאדם</span></span></span>
 <div class="pb-meta inclusions">
 <div><strong>המחיר כולל טיסות בלבד</strong>, עבור 2 מבוגרים, כולל מיסים והכבודה המפורטת בכל כרטיס טיסה.</div>
 <div><strong>לא כלולים:</strong> מלונות, העברות, בחירת מושבים מראש וביטוח נסיעות.</div>
@@ -618,6 +639,33 @@ function select(id,scroll){
  });
 });
 render();
+})();
+</script>
+<script>
+(function(){
+ var card=document.querySelector('.price');
+ if(!card)return;
+ var buttons=card.querySelectorAll('[data-set-currency]');
+ var status=document.createElement('span');
+ status.setAttribute('aria-live','polite');
+ status.setAttribute('aria-atomic','true');
+ status.style.cssText='position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0';
+ card.appendChild(status);
+ buttons.forEach(function(button){
+  button.addEventListener('click',function(){
+   var currency=button.getAttribute('data-set-currency');
+   if(card.getAttribute('data-currency')===currency)return;
+   card.setAttribute('data-currency',currency);
+   buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
+   card.querySelectorAll('.price-stack .cur-usd,.price-stack .cur-ils').forEach(function(el){
+    var active=el.classList.contains(currency==='ILS'?'cur-ils':'cur-usd');
+    if(active)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden','true');
+   });
+   var selector=currency==='ILS'?'.cur-ils':'.cur-usd';
+   var stack=card.querySelectorAll('.price-stack');
+   status.textContent=stack[0].querySelector(selector).textContent+' לזוג, '+stack[1].querySelector(selector).textContent;
+  });
+ });
 })();
 </script>
 <script defer src="/assets/vn/pkg-expiry.js"></script>

@@ -308,7 +308,7 @@ details.gen[open] summary::after{content:"−"}
 <div class="sec-head">
 <p class="k vn-eyebrow">THE ROUTE</p>
 <h2 class="vh">המסלול <span class="grad">על המפה</span></h2>
-<p class="small">לחצו על יעד למעבר לכרטיס הטיסה.</p>
+<p class="small">לחצו על יעד כדי להדגיש את מקטע הטיסה במפה.</p>
 </div>
 <div class="map-card">
 <div class="map-wrap" id="mapwrap">
@@ -530,7 +530,7 @@ var legsBox=document.getElementById('legs');
 LEGS.forEach(function(L){
  var b=document.createElement('button');b.type='button';b.className='leg';b.setAttribute('data-leg',L.id);b.setAttribute('aria-pressed','false');
  b.innerHTML='<span class="map-choice">'+L.title+'</span>';
- b.onclick=function(){select(leg===L.id?null:L.id,true)};
+ b.onclick=function(){select(leg===L.id?null:L.id,false)};
  legsBox.appendChild(b);
 });
 [].forEach.call(document.querySelectorAll('.lc'),function(card){

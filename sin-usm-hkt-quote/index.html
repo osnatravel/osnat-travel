@@ -182,6 +182,68 @@ details.gen[open] summary::after{content:"−"}
 .hero-stack h1 .h1-line{display:block;white-space:nowrap}
 @media(max-width:860px){.pg-deal .hero.hero-stack h1{font-size:min(3.4rem,8vw)!important}}
 .hero-stack h1 .h1-route{font-size:clamp(2rem,4vw,40px);margin-top:2px} @media(max-width:860px){.hero-stack h1 .h1-route{font-size:clamp(15px,4.55vw,34px)}}
+
+/* Destination photo cards */
+#legs{gap:8px}
+#legs .leg{padding:10px 12px;text-align:center;border-radius:30px}
+#legs .map-choice{font-weight:500;font-size:.92rem}
+.legcards{align-items:start;gap:20px}
+.lc.photo-card{width:100%;min-width:0;padding:0;overflow:hidden;border:1px solid rgba(200,169,107,.45);border-radius:22px}
+.lc-photo{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:21px 21px 0 0;background:#F3EEE3;line-height:0}
+.lc-photo img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;border-radius:21px 21px 0 0;margin:0}
+.lc-body{padding:18px 20px 20px;text-align:right}
+.lc-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.lc-head>div{min-width:0}
+.lc-badge{display:inline-block;background:#F3EEE3;color:#72531C;border-radius:30px;padding:3px 11px;font-size:.83rem}
+.photo-card h3{font-size:2rem;line-height:1.2;margin:8px 0 0}
+.airline-logo{display:block;width:132px;height:58px;object-fit:contain;object-position:left center;flex:none;margin:0}
+.airline-logo.pg{width:80px;height:64px}
+.lc-route{font-size:.94rem;color:#4A5A70;line-height:1.6;margin:10px 0 12px}
+.lc-route strong{font-weight:500;color:#0B7F78}
+.photo-card.pg .lc-route strong{color:#8A6418}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick>div{background:#FBF8F2;border:1px solid rgba(200,169,107,.3);border-radius:14px;padding:10px 12px;min-width:0}
+.quick .ql{display:block;font-size:.82rem;color:#4A5A70;line-height:1.4}
+.quick b{display:block;font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:1.55rem;color:#0B1F3A;line-height:1.3;margin-top:2px}
+.quick .qd{display:block;font-size:.76rem;color:#72531C;line-height:1.4}
+.plus{font-family:Rubik,sans-serif;font-size:.72rem;color:#8A6418;font-weight:500;vertical-align:super}
+.quick-dur{font-size:.82rem;color:#4A5A70;margin:9px 0 14px;line-height:1.5}
+.lc-toggle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border:0;border-radius:40px;background:#0B1F3A;color:#fff;font:500 1rem Rubik,sans-serif;padding:11px 16px;cursor:pointer;text-decoration:none;transition:background .2s}
+.lc-toggle:hover{background:#102A43}
+.photo-card.is-open .lc-toggle{background:#F3EEE3;color:#0B1F3A}
+.lc-toggle .chev{flex:none;transition:transform .3s ease}
+.lc-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.lc-toggle:focus-visible,#toggle-all:focus-visible{outline:3px solid #0E9F96;outline-offset:3px}
+.lc-panel{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;transition:grid-template-rows .35s ease;visibility:hidden}
+.lc-panel.open{grid-template-rows:1fr;visibility:visible}
+.lc-panel-inner{overflow:hidden;min-height:0;min-width:0}
+.lc-panel-content{padding-top:16px}
+.detail-airline{font-size:.93rem;font-weight:500;color:#0B1F3A}
+.lc-conditions{margin-top:12px;padding:12px 14px;background:#F7F4ED;border-radius:14px;font-size:.9rem;line-height:1.6}
+.lc-conditions h4{font-family:"Secular One",Rubik,sans-serif;font-size:1.1rem;font-weight:400;margin:0 0 6px;color:#0B1F3A}
+.lc-conditions p{margin:4px 0}
+.all-toggle-wrap{text-align:center;margin-top:-4px}
+#toggle-all{border:1px solid rgba(184,134,43,.5);background:#fff;color:#0B1F3A;border-radius:30px;padding:8px 18px;font:400 .9rem Rubik,sans-serif;cursor:pointer;text-decoration:none}
+@media(max-width:640px){
+ #legs .leg{padding:9px 6px}
+ #legs .map-choice{font-size:.82rem}
+ .lc.photo-card{padding:0}
+ .lc-body{padding:16px 14px 16px}
+ .photo-card h3{font-size:1.7rem}
+ .airline-logo{width:104px;height:50px}
+ .airline-logo.pg{width:68px;height:58px}
+ .lc-head{gap:8px}
+ .quick>div{padding:9px}
+ .quick b{font-size:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){.lc-panel,.lc-toggle .chev{transition:none}}
+
+@media(min-width:861px){
+ #legs-details{--flight-width:min(1104px,calc(100vw - 36px));box-sizing:border-box;width:var(--flight-width);margin-left:calc((100% - var(--flight-width))/2);margin-right:calc((100% - var(--flight-width))/2)}
+ .legcards{gap:24px}
+}
+.lc-badge{white-space:nowrap}
+@media(max-width:360px){.lc-badge{font-size:.75rem;padding:3px 7px}}
 </style>
 </head>
 <body class="pg-deal" data-depart="2027-02-07">
@@ -248,90 +310,155 @@ details.gen[open] summary::after{content:"−"}
 <section class="sec" id="legs-details">
 <div class="sec-head">
 <p class="k vn-eyebrow">FLIGHT DETAILS</p>
-<h2 class="vh">פירוט <span class="grad">מקטעי הטיסה</span></h2>
+<h2 class="vh">היעדים <span class="grad">שלכם בטיול</span></h2>
 </div>
+<div class="all-toggle-wrap"><button type="button" id="toggle-all" aria-expanded="false">פתח את כל הפירוטים</button></div>
 <div class="legcards">
 
-<article class="lc ey" id="leg-out" data-leg="out">
-<p class="ln">LEG 1</p>
-<h3>מקטע 1 · תל אביב – סינגפור</h3>
-<p class="lc-date"><span data-exp="date">יום א׳ <bdi>07.02.2027</bdi> · </span>איתיחאד <bdi class="en" dir="ltr">Etihad Airways</bdi></p>
+<article class="lc photo-card ey" id="leg-out" data-leg="out">
+<div class="lc-photo"><img src="img/singapore.jpg" alt="מרינה ביי סנדס בסינגפור" width="1200" height="750" loading="lazy" decoding="async"></div>
+<div class="lc-body">
+<div class="lc-head"><div><div class="lc-badge">מקטע 1 · <span data-exp="date">יום א׳ <bdi>07.02.2027</bdi></span></div>
+<h3>סינגפור</h3></div>
+<img class="airline-logo ey" src="img/etihad-airways-logo.svg" alt="Etihad Airways" width="150" height="60" loading="lazy"></div>
+<p class="lc-route"><strong>איתיחאד · עצירה באבו דאבי</strong><br>תל אביב – אבו דאבי – סינגפור</p>
+<div class="quick"><div><span class="ql">המראה תל אביב (<bdi dir="ltr">TLV</bdi>)</span><b><bdi dir="ltr">14:25</bdi></b></div>
+<div><span class="ql">נחיתה סינגפור (<bdi dir="ltr">SIN</bdi>)</span><b><bdi dir="ltr">09:35</bdi> <small class="plus"><bdi dir="ltr">+1</bdi></small></b><span class="qd"><span data-exp="date">יום ב׳ <bdi>08.02.2027</bdi> · </span>למחרת</span></div></div>
+<p class="quick-dur">משך כולל: <bdi dir="ltr">13:10</bdi> שע׳ · כל השעות לפי שעון מקומי</p>
+<button type="button" class="lc-toggle" aria-expanded="false" aria-controls="details-out"><span class="toggle-text">פירוט הטיסה והתנאים</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="lc-panel" id="details-out" aria-hidden="true" inert><div class="lc-panel-inner"><div class="lc-panel-content">
+<p class="detail-airline">איתיחאד <bdi dir="ltr">Etihad Airways</bdi> · תיירים</p>
 <div class="lc-sum"><span class="pill">עצירה אחת באבו דאבי</span><span class="pill">משך כולל <bdi dir="ltr">13:10</bdi> שע׳</span></div>
 <div class="segs">
 <div class="seg-row"><div class="sn">טיסה <bdi dir="ltr">EY608</bdi> · תל אביב – אבו דאבי</div>
-<div class="st"><span class="lbl">המראה</span><span>תל אביב (<bdi dir="ltr">TLV</bdi>, נתב״ג)</span><span class="tm"><bdi dir="ltr">14:25</bdi></span></div>
-<div class="st"><span class="lbl">נחיתה</span><span>אבו דאבי (<bdi dir="ltr">AUH</bdi>)</span><span class="tm"><bdi dir="ltr">19:25</bdi></span></div>
+<div class="st"><span class="lbl">המראה</span><span>תל אביב (<bdi dir="ltr">TLV</bdi>, נתב״ג) · <span data-exp="date"><bdi>07.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">14:25</bdi></span></div>
+<div class="st"><span class="lbl">נחיתה</span><span>אבו דאבי (<bdi dir="ltr">AUH</bdi>) · <span data-exp="date"><bdi>07.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">19:25</bdi></span></div>
 <div class="sd">משך הטיסה: <bdi dir="ltr">3:00</bdi> שע׳</div></div>
 <div class="lay">עצירת ביניים באבו דאבי (<bdi dir="ltr">AUH</bdi>): <bdi dir="ltr">2:40</bdi> שע׳</div>
 <div class="seg-row"><div class="sn">טיסה <bdi dir="ltr">EY498</bdi> · אבו דאבי – סינגפור</div>
-<div class="st"><span class="lbl">המראה</span><span>אבו דאבי (<bdi dir="ltr">AUH</bdi>) · <span data-exp="date"><bdi>07.02</bdi></span></span><span class="tm"><bdi dir="ltr">22:05</bdi></span></div>
-<div class="st"><span class="lbl">נחיתה</span><span>סינגפור (<bdi dir="ltr">SIN</bdi>, צ׳אנגי) · <span data-exp="date">יום ב׳ <bdi>08.02</bdi></span></span><span class="tm"><bdi dir="ltr">09:35</bdi></span></div>
+<div class="st"><span class="lbl">המראה</span><span>אבו דאבי (<bdi dir="ltr">AUH</bdi>) · <span data-exp="date"><bdi>07.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">22:05</bdi></span></div>
+<div class="st"><span class="lbl">נחיתה</span><span>סינגפור (<bdi dir="ltr">SIN</bdi>, צ׳אנגי) · <span data-exp="date">יום ב׳ <bdi>08.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">09:35</bdi><small class="plus"> <bdi dir="ltr">+1</bdi></small></span></div>
 <div class="sd">משך הטיסה: <bdi dir="ltr">7:30</bdi> שע׳ · נחיתה למחרת</div></div>
 </div>
 <dl>
 <dt>מחלקה ותעריף</dt><dd>תיירים (<bdi class="en" dir="ltr">Economy Value</bdi> / <bdi dir="ltr">YVALUE</bdi>)</dd>
 <dt>כבודה</dt><dd>כבודת יד + מזוודה לבטן המטוס <bdi dir="ltr">1×25</bdi> ק״ג</dd>
 </dl>
-<p class="lc-terms"><strong>שינוי:</strong> <bdi dir="ltr">$190</bdi> לנוסע + מיסים והפרשי מחיר · <strong class="norefund">הכרטיס אינו ניתן לביטול</strong></p>
+<div class="lc-conditions"><h4>תנאי שינוי וביטול</h4>
+<p>שינוי תאריך: <bdi dir="ltr">$190</bdi> לנוסע + מיסים והפרשי מחיר.</p>
+<p><strong class="norefund">הכרטיס אינו ניתן לביטול</strong> (בכפוף לחוק הגנת הצרכן).</p>
+<p>שינוי תאריך אפשרי עד 3 ימי עסקים לפני הטיסה (פעם אחת בלבד), בתוספת מיסים והפרשי מחיר.</p>
+<p><strong>אין אפשרות לשינוי שם לאחר ביצוע ההזמנה</strong> בכל המקטעים.</p>
+<p>אין החזר בגין אי-הופעה (<bdi dir="ltr">No-Show</bdi>).</p></div>
+</div></div></div>
+</div>
 </article>
 
-<article class="lc pg" id="leg-sinusm" data-leg="sinusm">
-<p class="ln">LEG 2</p>
-<h3>מקטע 2 · סינגפור – קוסמוי</h3>
-<p class="lc-date"><span data-exp="date">יום ה׳ <bdi>11.02.2027</bdi> · </span>בנגקוק איירווייז <bdi class="en" dir="ltr">Bangkok Airways</bdi></p>
+<article class="lc photo-card pg" id="leg-sinusm" data-leg="sinusm">
+<div class="lc-photo"><img src="img/koh-samui.jpg" alt="חוף וים טורקיז בקוסמוי" width="1200" height="750" loading="lazy" decoding="async"></div>
+<div class="lc-body">
+<div class="lc-head"><div><div class="lc-badge">מקטע 2 · <span data-exp="date">יום ה׳ <bdi>11.02.2027</bdi></span></div>
+<h3>קוסמוי</h3></div>
+<img class="airline-logo pg" src="img/bangkok-airways-logo.svg" alt="Bangkok Airways" width="150" height="60" loading="lazy"></div>
+<p class="lc-route"><strong>בנגקוק איירווייז · טיסה ישירה</strong><br>סינגפור – קוסמוי</p>
+<div class="quick"><div><span class="ql">המראה סינגפור (<bdi dir="ltr">SIN</bdi>)</span><b><bdi dir="ltr">17:20</bdi></b></div>
+<div><span class="ql">נחיתה קוסמוי (<bdi dir="ltr">USM</bdi>)</span><b><bdi dir="ltr">18:15</bdi></b></div></div>
+<p class="quick-dur">משך הטיסה: <bdi dir="ltr">1:55</bdi> שע׳ · כל השעות לפי שעון מקומי</p>
+<button type="button" class="lc-toggle" aria-expanded="false" aria-controls="details-sinusm"><span class="toggle-text">פירוט הטיסה והתנאים</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="lc-panel" id="details-sinusm" aria-hidden="true" inert><div class="lc-panel-inner"><div class="lc-panel-content">
+<p class="detail-airline">בנגקוק איירווייז <bdi dir="ltr">Bangkok Airways</bdi> · תיירים</p>
 <div class="lc-sum"><span class="pill t">טיסה ישירה</span><span class="pill">משך <bdi dir="ltr">1:55</bdi> שע׳</span></div>
 <div class="segs">
 <div class="seg-row"><div class="sn">טיסה <bdi dir="ltr">PG968</bdi> · סינגפור – קוסמוי · ישיר</div>
-<div class="st"><span class="lbl">המראה</span><span>סינגפור (<bdi dir="ltr">SIN</bdi>, צ׳אנגי)</span><span class="tm"><bdi dir="ltr">17:20</bdi></span></div>
-<div class="st"><span class="lbl">נחיתה</span><span>קוסמוי (<bdi dir="ltr">USM</bdi>)</span><span class="tm"><bdi dir="ltr">18:15</bdi></span></div>
+<div class="st"><span class="lbl">המראה</span><span>סינגפור (<bdi dir="ltr">SIN</bdi>, צ׳אנגי) · <span data-exp="date"><bdi>11.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">17:20</bdi></span></div>
+<div class="st"><span class="lbl">נחיתה</span><span>קוסמוי (<bdi dir="ltr">USM</bdi>) · <span data-exp="date"><bdi>11.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">18:15</bdi></span></div>
 <div class="sd">משך הטיסה: <bdi dir="ltr">1:55</bdi> שע׳</div></div>
 </div>
 <dl>
 <dt>מחלקה ותעריף</dt><dd>תיירים (<bdi class="en" dir="ltr">Saver International</bdi>)</dd>
 <dt>כבודה</dt><dd>2 פריטי כבודת יד + מזוודה לבטן המטוס <bdi dir="ltr">1×20</bdi> ק״ג</dd>
 </dl>
-<p class="lc-terms"><strong>שינוי:</strong> <bdi dir="ltr">SGD 40 + $20</bdi> לנוסע + מיסים והפרשי מחיר · <strong class="norefund">הכרטיס אינו ניתן לביטול</strong></p>
+<div class="lc-conditions"><h4>תנאי שינוי וביטול</h4>
+<p>שינוי תאריך: <bdi dir="ltr">SGD 40 + $20</bdi> לנוסע + מיסים והפרשי מחיר.</p>
+<p><strong class="norefund">הכרטיס אינו ניתן לביטול</strong>.</p>
+<p>שינוי תאריך אפשרי עד 3 ימי עסקים לפני הטיסה (פעם אחת בלבד), בתוספת מיסים והפרשי מחיר.</p>
+<p><strong>אין אפשרות לשינוי שם לאחר ביצוע ההזמנה</strong> בכל המקטעים.</p>
+<p>אין החזר בגין אי-הופעה (<bdi dir="ltr">No-Show</bdi>).</p></div>
+</div></div></div>
+</div>
 </article>
 
-<article class="lc pg" id="leg-usmhkt" data-leg="usmhkt">
-<p class="ln">LEG 3</p>
-<h3>מקטע 3 · קוסמוי – פוקט</h3>
-<p class="lc-date"><span data-exp="date">יום ב׳ <bdi>15.02.2027</bdi> · </span>בנגקוק איירווייז <bdi class="en" dir="ltr">Bangkok Airways</bdi></p>
+<article class="lc photo-card pg" id="leg-usmhkt" data-leg="usmhkt">
+<div class="lc-photo"><img src="img/phuket.jpg" alt="מפרצים וחופי האנדמן בפוקט" width="1200" height="750" loading="lazy" decoding="async"></div>
+<div class="lc-body">
+<div class="lc-head"><div><div class="lc-badge">מקטע 3 · <span data-exp="date">יום ב׳ <bdi>15.02.2027</bdi></span></div>
+<h3>פוקט</h3></div>
+<img class="airline-logo pg" src="img/bangkok-airways-logo.svg" alt="Bangkok Airways" width="150" height="60" loading="lazy"></div>
+<p class="lc-route"><strong>בנגקוק איירווייז · טיסה ישירה</strong><br>קוסמוי – פוקט</p>
+<div class="quick"><div><span class="ql">המראה קוסמוי (<bdi dir="ltr">USM</bdi>)</span><b><bdi dir="ltr">15:05</bdi></b></div>
+<div><span class="ql">נחיתה פוקט (<bdi dir="ltr">HKT</bdi>)</span><b><bdi dir="ltr">16:05</bdi></b></div></div>
+<p class="quick-dur">משך הטיסה: <bdi dir="ltr">1:00</bdi> שע׳ · כל השעות לפי שעון מקומי</p>
+<button type="button" class="lc-toggle" aria-expanded="false" aria-controls="details-usmhkt"><span class="toggle-text">פירוט הטיסה והתנאים</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="lc-panel" id="details-usmhkt" aria-hidden="true" inert><div class="lc-panel-inner"><div class="lc-panel-content">
+<p class="detail-airline">בנגקוק איירווייז <bdi dir="ltr">Bangkok Airways</bdi> · תיירים</p>
 <div class="lc-sum"><span class="pill t">טיסה ישירה</span><span class="pill">משך <bdi dir="ltr">1:00</bdi> שע׳</span></div>
 <div class="segs">
 <div class="seg-row"><div class="sn">טיסה <bdi dir="ltr">PG255</bdi> · קוסמוי – פוקט · ישיר</div>
-<div class="st"><span class="lbl">המראה</span><span>קוסמוי (<bdi dir="ltr">USM</bdi>)</span><span class="tm"><bdi dir="ltr">15:05</bdi></span></div>
-<div class="st"><span class="lbl">נחיתה</span><span>פוקט (<bdi dir="ltr">HKT</bdi>)</span><span class="tm"><bdi dir="ltr">16:05</bdi></span></div>
+<div class="st"><span class="lbl">המראה</span><span>קוסמוי (<bdi dir="ltr">USM</bdi>) · <span data-exp="date"><bdi>15.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">15:05</bdi></span></div>
+<div class="st"><span class="lbl">נחיתה</span><span>פוקט (<bdi dir="ltr">HKT</bdi>) · <span data-exp="date"><bdi>15.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">16:05</bdi></span></div>
 <div class="sd">משך הטיסה: <bdi dir="ltr">1:00</bdi> שע׳</div></div>
 </div>
 <dl>
 <dt>מחלקה ותעריף</dt><dd>תיירים (<bdi class="en" dir="ltr">Freedom Domestic</bdi>)</dd>
 <dt>כבודה</dt><dd>2 פריטי כבודת יד + מזוודה לבטן המטוס <bdi dir="ltr">1×20</bdi> ק״ג</dd>
 </dl>
-<p class="lc-terms"><strong>שינוי:</strong> <bdi dir="ltr">THB 500 + $20</bdi> לנוסע + מיסים והפרשי מחיר · <strong>ביטול</strong> עד 3 ימי עסקים לפני הטיסה: <bdi dir="ltr">THB 1,000 + $20</bdi> לנוסע</p>
+<div class="lc-conditions"><h4>תנאי שינוי וביטול</h4>
+<p>שינוי תאריך: <bdi dir="ltr">THB 500 + $20</bdi> לנוסע + מיסים והפרשי מחיר.</p>
+<p>ביטול עד 3 ימי עסקים לפני הטיסה: <bdi dir="ltr">THB 1,000 + $20</bdi> לנוסע.</p>
+<p>שינוי תאריך אפשרי עד 3 ימי עסקים לפני הטיסה (פעם אחת בלבד), בתוספת מיסים והפרשי מחיר.</p>
+<p><strong>אין אפשרות לשינוי שם לאחר ביצוע ההזמנה</strong> בכל המקטעים.</p>
+<p>אין החזר בגין אי-הופעה (<bdi dir="ltr">No-Show</bdi>).</p></div>
+</div></div></div>
+</div>
 </article>
 
-<article class="lc ey" id="leg-back" data-leg="back">
-<p class="ln">LEG 4</p>
-<h3>מקטע 4 · פוקט – תל אביב</h3>
-<p class="lc-date"><span data-exp="date">יום א׳ <bdi>21.02.2027</bdi> · </span>איתיחאד <bdi class="en" dir="ltr">Etihad Airways</bdi></p>
+<article class="lc photo-card ey" id="leg-back" data-leg="back">
+<div class="lc-photo"><img src="img/tel-aviv.jpg" alt="חוף הים וקו הרקיע של תל אביב" width="1200" height="750" loading="lazy" decoding="async"></div>
+<div class="lc-body">
+<div class="lc-head"><div><div class="lc-badge">מקטע 4 · חזרה · <span data-exp="date">יום א׳ <bdi>21.02.2027</bdi></span></div>
+<h3>תל אביב</h3></div>
+<img class="airline-logo ey" src="img/etihad-airways-logo.svg" alt="Etihad Airways" width="150" height="60" loading="lazy"></div>
+<p class="lc-route"><strong>איתיחאד · עצירה באבו דאבי</strong><br>פוקט – אבו דאבי – תל אביב</p>
+<div class="quick"><div><span class="ql">המראה פוקט (<bdi dir="ltr">HKT</bdi>)</span><b><bdi dir="ltr">09:10</bdi></b></div>
+<div><span class="ql">נחיתה תל אביב (<bdi dir="ltr">TLV</bdi>)</span><b><bdi dir="ltr">16:05</bdi></b></div></div>
+<p class="quick-dur">משך כולל: <bdi dir="ltr">11:55</bdi> שע׳ · כל השעות לפי שעון מקומי</p>
+<button type="button" class="lc-toggle" aria-expanded="false" aria-controls="details-back"><span class="toggle-text">פירוט הטיסה והתנאים</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="lc-panel" id="details-back" aria-hidden="true" inert><div class="lc-panel-inner"><div class="lc-panel-content">
+<p class="detail-airline">איתיחאד <bdi dir="ltr">Etihad Airways</bdi> · תיירים</p>
 <div class="lc-sum"><span class="pill">עצירה אחת באבו דאבי</span><span class="pill">משך כולל <bdi dir="ltr">11:55</bdi> שע׳</span></div>
 <div class="segs">
 <div class="seg-row"><div class="sn">טיסה <bdi dir="ltr">EY411</bdi> · פוקט – אבו דאבי</div>
-<div class="st"><span class="lbl">המראה</span><span>פוקט (<bdi dir="ltr">HKT</bdi>)</span><span class="tm"><bdi dir="ltr">09:10</bdi></span></div>
-<div class="st"><span class="lbl">נחיתה</span><span>אבו דאבי (<bdi dir="ltr">AUH</bdi>)</span><span class="tm"><bdi dir="ltr">12:45</bdi></span></div>
+<div class="st"><span class="lbl">המראה</span><span>פוקט (<bdi dir="ltr">HKT</bdi>) · <span data-exp="date"><bdi>21.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">09:10</bdi></span></div>
+<div class="st"><span class="lbl">נחיתה</span><span>אבו דאבי (<bdi dir="ltr">AUH</bdi>) · <span data-exp="date"><bdi>21.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">12:45</bdi></span></div>
 <div class="sd">משך הטיסה: <bdi dir="ltr">6:35</bdi> שע׳</div></div>
 <div class="lay">עצירת ביניים באבו דאבי (<bdi dir="ltr">AUH</bdi>): <bdi dir="ltr">1:40</bdi> שע׳</div>
 <div class="seg-row"><div class="sn">טיסה <bdi dir="ltr">EY597</bdi> · אבו דאבי – תל אביב</div>
-<div class="st"><span class="lbl">המראה</span><span>אבו דאבי (<bdi dir="ltr">AUH</bdi>)</span><span class="tm"><bdi dir="ltr">14:25</bdi></span></div>
-<div class="st"><span class="lbl">נחיתה</span><span>תל אביב (<bdi dir="ltr">TLV</bdi>, נתב״ג)</span><span class="tm"><bdi dir="ltr">16:05</bdi></span></div>
+<div class="st"><span class="lbl">המראה</span><span>אבו דאבי (<bdi dir="ltr">AUH</bdi>) · <span data-exp="date"><bdi>21.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">14:25</bdi></span></div>
+<div class="st"><span class="lbl">נחיתה</span><span>תל אביב (<bdi dir="ltr">TLV</bdi>, נתב״ג) · <span data-exp="date"><bdi>21.02.2027</bdi></span></span><span class="tm"><bdi dir="ltr">16:05</bdi></span></div>
 <div class="sd">משך הטיסה: <bdi dir="ltr">3:40</bdi> שע׳</div></div>
 </div>
 <dl>
 <dt>מחלקה ותעריף</dt><dd>תיירים (<bdi class="en" dir="ltr">Economy Value</bdi> / <bdi dir="ltr">YVALUE</bdi>)</dd>
 <dt>כבודה</dt><dd>כבודת יד + מזוודה לבטן המטוס <bdi dir="ltr">1×25</bdi> ק״ג</dd>
 </dl>
-<p class="lc-terms"><strong>שינוי:</strong> <bdi dir="ltr">$190</bdi> לנוסע + מיסים והפרשי מחיר · <strong class="norefund">הכרטיס אינו ניתן לביטול</strong></p>
+<div class="lc-conditions"><h4>תנאי שינוי וביטול</h4>
+<p>שינוי תאריך: <bdi dir="ltr">$190</bdi> לנוסע + מיסים והפרשי מחיר.</p>
+<p><strong class="norefund">הכרטיס אינו ניתן לביטול</strong> (בכפוף לחוק הגנת הצרכן).</p>
+<p>שינוי תאריך אפשרי עד 3 ימי עסקים לפני הטיסה (פעם אחת בלבד), בתוספת מיסים והפרשי מחיר.</p>
+<p><strong>אין אפשרות לשינוי שם לאחר ביצוע ההזמנה</strong> בכל המקטעים.</p>
+<p>אין החזר בגין אי-הופעה (<bdi dir="ltr">No-Show</bdi>).</p></div>
+</div></div></div>
+</div>
 </article>
 
 </div>
@@ -475,9 +602,7 @@ Object.keys(C).forEach(function(k){
 var legsBox=document.getElementById('legs');
 LEGS.forEach(function(L){
  var b=document.createElement('button');b.type='button';b.className='leg';b.setAttribute('data-leg',L.id);b.setAttribute('aria-pressed','false');
- b.innerHTML='<span class="ln">'+L.en+'</span><strong>'+L.title+'</strong><small><span data-exp="date">'+L.date+'</span></small>'+
-  '<span class="mini '+L.air+'"><b>'+L.mini+'</b></span>'+
-  '<span class="mini">המראה <bdi>'+L.dep+'</bdi> · נחיתה <bdi>'+L.arr+'</bdi>'+(L.note?' ('+L.note+')':'')+'</span>';
+ b.innerHTML='<span class="map-choice">'+L.title+'</span>';
  b.onclick=function(){select(leg===L.id?null:L.id,true)};
  legsBox.appendChild(b);
 });
@@ -497,11 +622,37 @@ function render(){
   card.classList.toggle('sel',card.getAttribute('data-leg')===leg);
  });
 }
+function setOpen(card,open){
+ var btn=card.querySelector('.lc-toggle'),panel=card.querySelector('.lc-panel');
+ btn.setAttribute('aria-expanded',open?'true':'false');
+ btn.querySelector('.toggle-text').textContent=open?'סגור פירוט':'פירוט הטיסה והתנאים';
+ panel.classList.toggle('open',open);
+ panel.setAttribute('aria-hidden',open?'false':'true');
+ if(open)panel.removeAttribute('inert');else panel.setAttribute('inert','');
+ card.classList.toggle('is-open',open);
+ syncAll();
+}
+function syncAll(){
+ var all=[].slice.call(document.querySelectorAll('.lc.photo-card'));
+ var open=all.length>0&&all.every(function(c){return c.classList.contains('is-open')});
+ var btn=document.getElementById('toggle-all');
+ btn.textContent=open?'סגור הכל':'פתח את כל הפירוטים';
+ btn.setAttribute('aria-expanded',open?'true':'false');
+}
+[].forEach.call(document.querySelectorAll('.lc-toggle'),function(btn){
+ btn.addEventListener('click',function(){
+  var card=btn.closest('.lc');setOpen(card,btn.getAttribute('aria-expanded')!=='true');
+ });
+});
+document.getElementById('toggle-all').addEventListener('click',function(){
+ var open=this.getAttribute('aria-expanded')!=='true';
+ [].forEach.call(document.querySelectorAll('.lc.photo-card'),function(c){setOpen(c,open)});
+});
 function select(id,scroll){
  leg=id;render();
  if(scroll&&leg){
   var card=document.getElementById('leg-'+leg);
-  if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.remove('fade');void card.offsetWidth;card.classList.add('fade');}
+  if(card){setOpen(card,true);card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
  }
 }
 render();

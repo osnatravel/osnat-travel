@@ -82,6 +82,10 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
 .x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(11,31,58,.14);background:#fff;color:var(--vn-ink);font-size:1.2rem;line-height:1}
 .modal .mb{flex:1;background:#e9e6df;position:relative}
 .modal iframe,.modal object{width:100%;height:100%;border:0;display:block}
+.modal .pages{display:none;position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px}
+.modal .pages.show{display:block}
+.modal .pages canvas{display:block;width:100%;height:auto;margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px rgba(11,31,58,.18);border-radius:4px}
+.modal .pages .pg-status{text-align:center;color:var(--vn-mut);padding:30px 10px}
 .modal .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--vn-ink)}
 .modal .fallback.show{display:flex}
 .modal .fallback div{max-width:360px}
@@ -156,6 +160,7 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
     </div>
     <div class="mb">
       <iframe id="viewer" title="תצוגת המסמך"></iframe>
+      <div class="pages" id="pages" aria-label="עמודי המסמך"></div>
       <div class="fallback" id="fallback"><div>
         <p>הדפדפן לא מציג קובצי PDF בתוך הדף.</p>
         <button class="btn btn-ghost" id="fbTab" type="button">פתח בלשונית חדשה</button>
@@ -165,6 +170,7 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script>
 (function(){
   "use strict";
@@ -280,7 +286,38 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
       .then(function(){ btn.disabled = false; btn.textContent = t; });
   });
 
-  var modal = $("modal"), viewer = $("viewer"), fallback = $("fallback"), modalUrl = null;
+  var modal = $("modal"), viewer = $("viewer"), fallback = $("fallback"), modalUrl = null, pagesBox = $("pages"), renderSeq = 0;
+  function showFallback(){ pagesBox.classList.remove("show"); pagesBox.textContent = ""; fallback.classList.add("show"); }
+  function renderPages(blob){
+    var seq = ++renderSeq;
+    fallback.classList.remove("show");
+    pagesBox.classList.add("show");
+    pagesBox.innerHTML = '<div class="pg-status">טוענים את המסמך...</div>';
+    if (!window.pdfjsLib) { showFallback(); return; }
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    blob.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise; }).then(function(pdf){
+      if (seq !== renderSeq) return;
+      pagesBox.textContent = "";
+      var width = Math.max(280, pagesBox.clientWidth - 20);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var chain = Promise.resolve();
+      for (var n = 1; n <= pdf.numPages; n++) {
+        (function(n){
+          chain = chain.then(function(){ return pdf.getPage(n); }).then(function(pg){
+            if (seq !== renderSeq) return;
+            var base = pg.getViewport({ scale: 1 });
+            var vp = pg.getViewport({ scale: (width / base.width) * dpr });
+            var c = document.createElement("canvas");
+            c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+            c.setAttribute("aria-label", "עמוד " + n);
+            pagesBox.appendChild(c);
+            return pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+          });
+        })(n);
+      }
+      return chain;
+    }).catch(function(){ if (seq === renderSeq) showFallback(); });
+  }
   function isMobileViewer(){
     var ua = navigator.userAgent || "";
     return /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -293,8 +330,10 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
       modalUrl = URL.createObjectURL(b);
       $("modalTitle").textContent = d.title;
       if (isMobileViewer() || !navigator.pdfViewerEnabled) {
-        viewer.removeAttribute("src"); viewer.style.display = "none"; fallback.classList.add("show");
+        viewer.removeAttribute("src"); viewer.style.display = "none";
+        renderPages(b);
       } else {
+        pagesBox.classList.remove("show");
         fallback.classList.remove("show"); viewer.style.display = "block"; viewer.src = modalUrl + "#view=FitH";
       }
       lastFocus = btn;
@@ -307,6 +346,7 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
   function closeModal(){
     modal.classList.remove("open"); modal.hidden = true;
     viewer.removeAttribute("src");
+    renderSeq++; pagesBox.textContent = ""; pagesBox.classList.remove("show"); fallback.classList.remove("show");
     document.body.style.overflow = "";
     if (modalUrl) { URL.revokeObjectURL(modalUrl); modalUrl = null; }
     if (lastFocus) lastFocus.focus();

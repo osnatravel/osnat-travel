@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>אזור מסמכים אישי | OSNAT TRAVEL AGENCY</title>
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Secular+One&family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vn/vn-theme.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+a{text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(920px,100%);margin:0 auto;padding:28px 18px 40px;flex:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:74px;height:74px;display:block}
+.brand .bn{font-family:Cinzel,serif;letter-spacing:2px;font-size:.82rem;color:var(--vn-ink);line-height:1.3}
+.brand .bn small{display:block;font-family:Rubik,sans-serif;letter-spacing:0;color:var(--vn-mut);font-size:.78rem}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;color:var(--vn-ink);margin:0}
+.grad{background:linear-gradient(90deg,#B8862B,#D9A441,#0E9F96);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:Cinzel,serif}
+
+/* lock */
+#lock{display:flex;justify-content:center;padding-top:18px}
+.card{background:#fff;border:1px solid rgba(184,134,43,.35);border-radius:24px;box-shadow:0 18px 50px rgba(11,31,58,.10)}
+.lock-card{width:min(440px,100%);padding:34px 28px 30px;text-align:center;position:relative;overflow:hidden}
+.lock-card:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#B8862B,#F5D78E,#0E9F96)}
+.lock-card img.logo{width:112px;height:112px;margin-bottom:10px}
+.lock-card h1{font-size:2rem;margin:14px 0 8px}
+.lock-card p.note{color:var(--vn-mut);margin:0 0 22px;font-size:.98rem}
+.field{position:relative;text-align:right}
+.field label{display:block;font-size:.9rem;color:var(--vn-ink);margin-bottom:6px;font-weight:500}
+.field input{width:100%;font-family:Rubik,sans-serif;font-size:1.15rem;padding:13px 16px 13px 64px;border-radius:14px;border:1.5px solid rgba(11,31,58,.18);background:var(--vn-bg);color:var(--vn-ink);outline:none;direction:ltr;text-align:center;letter-spacing:2px}
+.field input:focus{border-color:var(--vn-teal);box-shadow:0 0 0 4px rgba(14,159,150,.14)}
+.toggle{position:absolute;left:8px;bottom:7px;border:0;background:transparent;color:var(--vn-teal);font-size:.85rem;padding:8px 8px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:40px;padding:12px 22px;font-size:1rem;font-weight:500;transition:.25s;line-height:1.2}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--vn-gold-d),#D9A441);color:#fff;box-shadow:0 8px 24px rgba(184,134,43,.3)}
+.btn-teal{background:var(--vn-teal);color:#fff;box-shadow:0 8px 20px rgba(14,159,150,.25)}
+.btn-ghost{background:#fff;color:var(--vn-ink);border:1.5px solid rgba(11,31,58,.16)}
+.btn-wa{background:#1fa855;color:#fff}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+#openBtn{width:100%;margin-top:16px;font-size:1.08rem;padding:14px}
+.err{display:none;margin-top:14px;color:#a3262e;background:#fdf0f0;border:1px solid #f1c9cc;border-radius:12px;padding:10px 12px;font-size:.95rem}
+.err.show{display:block}
+.lockfoot{margin-top:18px;color:var(--vn-mut);font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* portal */
+#portal{display:none}
+.portal-head{padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.portal-head h1{font-size:1.9rem;margin:8px 0 4px}
+.portal-head .sub{color:var(--vn-mut);font-size:1rem}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.doc{padding:22px;display:flex;flex-direction:column;gap:14px}
+.doc .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(184,134,43,.16),rgba(14,159,150,.14));color:var(--vn-gold-d)}
+.doc h2{font-size:1.45rem}
+.doc .meta{color:var(--vn-mut);font-size:.92rem;direction:rtl}
+.doc .meta bdi{direction:ltr;unicode-bidi:isolate}
+.doc .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.doc .acts .btn{flex:1;min-width:130px}
+.all{display:flex;justify-content:center;margin:22px 0 6px}
+.support{margin-top:26px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,.7)}
+.support p{margin:0;color:var(--vn-mut)}
+.support strong{color:var(--vn-ink);font-weight:500}
+footer.site{padding:18px;text-align:center;color:var(--vn-mut);font-size:.85rem}
+footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-d)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(11,31,58,.62);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:20px;width:min(1000px,100%);height:min(92vh,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal .mh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(11,31,58,.08);flex-wrap:wrap}
+.modal .mh h3{font-size:1.25rem}
+.modal .mh .macts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.modal .mh .btn{padding:9px 16px;font-size:.92rem}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(11,31,58,.14);background:#fff;color:var(--vn-ink);font-size:1.2rem;line-height:1}
+.modal .mb{flex:1;background:#e9e6df;position:relative}
+.modal iframe,.modal object{width:100%;height:100%;border:0;display:block}
+.modal .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--vn-ink)}
+.modal .fallback.show{display:flex}
+.modal .fallback div{max-width:360px}
+.modal .fallback .btn{margin:6px}
+@media (max-width:700px){
+  .docs{grid-template-columns:1fr}
+  .brand img{width:60px;height:60px}
+  .lock-card{padding:28px 20px 24px}
+  .lock-card h1{font-size:1.7rem}
+  .portal-head h1{font-size:1.55rem}
+  .modal{padding:0}
+  .modal .box{border-radius:0;height:100%;width:100%}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="lock" aria-labelledby="lockTitle">
+    <form class="card lock-card" id="lockForm" autocomplete="off" novalidate>
+      <img class="logo" src="assets/logo-transparent.png" alt="OSNAT TRAVEL AGENCY" width="112" height="112">
+      <div><span class="vn-eyebrow eyebrow">PERSONAL DOCUMENTS</span></div>
+      <h1 id="lockTitle">אזור מסמכים <span class="grad">אישי</span></h1>
+      <p class="note">הזינו את הסיסמה האישית שקיבלתם מ־OSNAT TRAVEL לצפייה ולהורדת המסמכים.</p>
+      <div class="field">
+        <label for="pw">סיסמה</label>
+        <input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" spellcheck="false" required>
+        <button type="button" class="toggle" id="toggle" aria-pressed="false" aria-label="הצגת הסיסמה">הצגה</button>
+      </div>
+      <button class="btn btn-gold" id="openBtn" type="submit">פתח מסמכים</button>
+      <div class="err" id="err" role="alert"></div>
+      <div class="lockfoot">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E9F96" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        החיבור מאובטח והמסמכים נגישים רק עם הסיסמה האישית
+      </div>
+    </form>
+  </section>
+
+  <section id="portal" aria-live="polite">
+    <div class="top">
+      <div class="brand">
+        <img src="assets/logo-transparent.png" alt="OSNAT TRAVEL AGENCY" width="74" height="74">
+        <div class="bn">OSNAT TRAVEL AGENCY<small>חופשות בהתאמה אישית</small></div>
+      </div>
+      <button class="btn btn-ghost" id="lockBtn" type="button">נעילת המסמכים</button>
+    </div>
+    <div class="card portal-head">
+      <div>
+        <span class="vn-eyebrow eyebrow">PERSONAL DOCUMENTS</span>
+        <h1 id="tripTitle"></h1>
+        <div class="sub" id="tripSub"></div>
+      </div>
+    </div>
+    <div class="docs" id="docs"></div>
+    <div class="all"><button class="btn btn-gold" id="allBtn" type="button">הורד את כל הקבצים</button></div>
+    <div class="card support">
+      <p><strong>צריכים עזרה?</strong> צוות OSNAT TRAVEL AGENCY זמין עבורכם בוואטסאפ</p>
+      <a class="btn btn-wa" href="https://wa.me/972506413749" target="_blank" rel="noopener">וואטסאפ 050-6413749</a>
+    </div>
+  </section>
+</main>
+<footer class="site"><span class="en">OSNAT TRAVEL AGENCY</span></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="box">
+    <div class="mh">
+      <h3 id="modalTitle"></h3>
+      <div class="macts">
+        <button class="btn btn-ghost" id="newTab" type="button">פתח בלשונית חדשה</button>
+        <button class="btn btn-teal" id="modalDl" type="button">הורדה למחשב</button>
+        <button class="x" id="closeModal" type="button" aria-label="סגירה">✕</button>
+      </div>
+    </div>
+    <div class="mb">
+      <iframe id="viewer" title="תצוגת המסמך"></iframe>
+      <div class="fallback" id="fallback"><div>
+        <p>הדפדפן לא מציג קובצי PDF בתוך הדף.</p>
+        <button class="btn btn-ghost" id="fbTab" type="button">פתח בלשונית חדשה</button>
+        <button class="btn btn-teal" id="fbDl" type="button">הורדה למחשב</button>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "https://osnat-client-docs.osnat-travel.workers.dev";
+  var PORTAL = "49d324f1";
+  var token = null, meta = null, blobs = {}, current = null, lastFocus = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var lock = $("lock"), portal = $("portal"), form = $("lockForm"), pw = $("pw"), err = $("err"), openBtn = $("openBtn");
+
+  $("toggle").addEventListener("click", function(){
+    var show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    this.textContent = show ? "הסתרה" : "הצגה";
+    this.setAttribute("aria-pressed", show ? "true" : "false");
+    this.setAttribute("aria-label", show ? "הסתרת הסיסמה" : "הצגת הסיסמה");
+    pw.focus();
+  });
+
+  function showErr(msg){ err.textContent = msg; err.classList.add("show"); }
+  function clearErr(){ err.textContent = ""; err.classList.remove("show"); }
+
+  function normalize(v){ return String(v || "").replace(/[\s\-\u2010-\u2015]/g, ""); }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    clearErr();
+    var p = normalize(pw.value);
+    if (!p) { showErr("נא להזין את הסיסמה האישית."); pw.focus(); return; }
+    openBtn.disabled = true; openBtn.textContent = "בודקים...";
+    fetch(API + "/v1/unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: PORTAL, password: p }), cache: "no-store" })
+      .then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); })
+      .then(function(res){
+        if (res.s === 200 && res.j.ok) {
+          token = res.j.token; meta = res.j.meta;
+          pw.value = "";
+          render();
+        } else if (res.s === 429) {
+          showErr("יותר מדי ניסיונות שגויים. נסו שוב בעוד כמה דקות או פנו אלינו בוואטסאפ.");
+        } else {
+          showErr("הסיסמה שגויה. בדקו את הסיסמה ונסו שוב.");
+          pw.select();
+        }
+      })
+      .catch(function(){ showErr("לא הצלחנו להתחבר לשרת המסמכים. בדקו את החיבור לאינטרנט ונסו שוב."); })
+      .then(function(){ openBtn.disabled = false; openBtn.textContent = "פתח מסמכים"; });
+  });
+
+  function svgIcon(){
+    return '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>';
+  }
+
+  function render(){
+    $("tripTitle").textContent = meta.title || "";
+    $("tripSub").textContent = meta.subtitle || "";
+    var box = $("docs"); box.textContent = "";
+    meta.docs.forEach(function(d){
+      var c = document.createElement("article"); c.className = "card doc";
+      var ic = document.createElement("div"); ic.className = "ic"; ic.innerHTML = svgIcon();
+      var h = document.createElement("h2"); h.textContent = d.title;
+      var m = document.createElement("div"); m.className = "meta";
+      var b = document.createElement("bdi"); b.textContent = d.filename;
+      m.appendChild(b); m.appendChild(document.createTextNode(" · " + d.pages + " עמודים · " + d.size));
+      var acts = document.createElement("div"); acts.className = "acts";
+      var v = document.createElement("button"); v.type = "button"; v.className = "btn btn-teal"; v.textContent = "צפייה במסמך";
+      v.addEventListener("click", function(){ openViewer(d, v); });
+      var dl = document.createElement("button"); dl.type = "button"; dl.className = "btn btn-ghost"; dl.textContent = "הורדה למחשב";
+      dl.addEventListener("click", function(){ download(d, dl); });
+      acts.appendChild(v); acts.appendChild(dl);
+      c.appendChild(ic); c.appendChild(h); c.appendChild(m); c.appendChild(acts);
+      box.appendChild(c);
+    });
+    lock.style.display = "none";
+    portal.style.display = "block";
+    window.scrollTo(0, 0);
+  }
+
+  function getBlob(d){
+    if (blobs[d.id]) return Promise.resolve(blobs[d.id]);
+    return fetch(API + "/v1/file/" + encodeURIComponent(d.id) + "?id=" + encodeURIComponent(PORTAL), { headers: { "Authorization": "Bearer " + token }, cache: "no-store" })
+      .then(function(r){
+        if (r.status === 401) { lockNow(); throw new Error("expired"); }
+        if (!r.ok) throw new Error("fetch");
+        return r.blob();
+      })
+      .then(function(b){ var pb = b.type === "application/pdf" ? b : new Blob([b], { type: "application/pdf" }); blobs[d.id] = pb; return pb; });
+  }
+
+  function saveBlob(blob, filename){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  }
+
+  function download(d, btn){
+    var t = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "מורידים..."; }
+    return getBlob(d).then(function(b){ saveBlob(b, d.filename); })
+      .catch(function(e){ if (e.message !== "expired") alert("ההורדה נכשלה. נסו שוב."); })
+      .then(function(){ if (btn) { btn.disabled = false; btn.textContent = t; } });
+  }
+
+  $("allBtn").addEventListener("click", function(){
+    var btn = this, t = btn.textContent;
+    btn.disabled = true; btn.textContent = "מורידים...";
+    var chain = Promise.resolve();
+    meta.docs.forEach(function(d){
+      chain = chain.then(function(){ return getBlob(d); }).then(function(b){ saveBlob(b, d.filename); return new Promise(function(r){ setTimeout(r, 700); }); });
+    });
+    chain.catch(function(e){ if (e.message !== "expired") alert("ההורדה נכשלה. נסו שוב."); })
+      .then(function(){ btn.disabled = false; btn.textContent = t; });
+  });
+
+  var modal = $("modal"), viewer = $("viewer"), fallback = $("fallback"), modalUrl = null;
+  function isMobileViewer(){
+    var ua = navigator.userAgent || "";
+    return /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function openViewer(d, btn){
+    var t = btn.textContent; btn.disabled = true; btn.textContent = "טוענים...";
+    getBlob(d).then(function(b){
+      current = d;
+      if (modalUrl) URL.revokeObjectURL(modalUrl);
+      modalUrl = URL.createObjectURL(b);
+      $("modalTitle").textContent = d.title;
+      if (isMobileViewer() || !navigator.pdfViewerEnabled) {
+        viewer.removeAttribute("src"); viewer.style.display = "none"; fallback.classList.add("show");
+      } else {
+        fallback.classList.remove("show"); viewer.style.display = "block"; viewer.src = modalUrl + "#view=FitH";
+      }
+      lastFocus = btn;
+      modal.hidden = false; modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      $("closeModal").focus();
+    }).catch(function(e){ if (e.message !== "expired") alert("לא הצלחנו לטעון את המסמך. נסו שוב."); })
+      .then(function(){ btn.disabled = false; btn.textContent = t; });
+  }
+  function closeModal(){
+    modal.classList.remove("open"); modal.hidden = true;
+    viewer.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (modalUrl) { URL.revokeObjectURL(modalUrl); modalUrl = null; }
+    if (lastFocus) lastFocus.focus();
+  }
+  function openNewTab(){
+    if (!current) return;
+    getBlob(current).then(function(b){
+      var u = URL.createObjectURL(b);
+      var w = window.open(u, "_blank");
+      if (!w) { window.location.href = u; }
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 120000);
+    });
+  }
+  $("closeModal").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+  $("newTab").addEventListener("click", openNewTab);
+  $("fbTab").addEventListener("click", openNewTab);
+  $("modalDl").addEventListener("click", function(){ if (current) download(current, this); });
+  $("fbDl").addEventListener("click", function(){ if (current) download(current, this); });
+
+  function lockNow(){
+    if (modal.classList.contains("open")) closeModal();
+    if (token) { fetch(API + "/v1/lock", { method: "POST", headers: { "Authorization": "Bearer " + token }, keepalive: true }).catch(function(){}); }
+    Object.keys(blobs).forEach(function(k){ delete blobs[k]; });
+    token = null; meta = null; current = null;
+    $("docs").textContent = ""; $("tripTitle").textContent = ""; $("tripSub").textContent = "";
+    portal.style.display = "none"; lock.style.display = "flex";
+    pw.value = ""; clearErr(); pw.focus();
+  }
+  $("lockBtn").addEventListener("click", lockNow);
+  window.addEventListener("pageshow", function(e){ if (e.persisted && token) lockNow(); });
+})();
+</script>
+</body>
+</html>

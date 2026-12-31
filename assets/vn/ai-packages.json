@@ -3,6 +3,27 @@
   "checked": "2026-11-23",
   "packages": [
     {
+      "slug": "bucharest-sheraton-valentine",
+      "url": "/bucharest-sheraton-valentine/",
+      "title": "יום האהבה בבוקרשט, רומניה",
+      "country": "רומניה",
+      "depart": "2027-02-14",
+      "dates": "14.02–18.02.2027",
+      "nights": 4,
+      "bullets": [
+        "טיסות ישירות · מזוודה 23 ק״ג לכל נוסע",
+        "Sheraton Bucharest Hotel ⭐5",
+        "ארוחת בוקר"
+      ],
+      "price": "2,845 ₪",
+      "priceNote": "לאדם",
+      "pricePair": "5,690 ₪ לזוג",
+      "pp": 2845,
+      "img": "/bucharest-sheraton-valentine/images/hero.jpg",
+      "vibe": [],
+      "holiday": ""
+    },
+    {
       "slug": "batumi-welmond-jan",
       "url": "/batumi-welmond-jan/",
       "title": "סופ״ש ארוך בבאטומי, גאורגיה",

@@ -374,6 +374,7 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
     Object.keys(blobs).forEach(function(k){ delete blobs[k]; });
     token = null; meta = null; current = null;
     $("docs").textContent = ""; $("tripTitle").textContent = ""; $("tripSub").textContent = "";
+    $("modalTitle").textContent = "";
     portal.style.display = "none"; lock.style.display = "flex";
     pw.value = ""; clearErr(); pw.focus();
   }

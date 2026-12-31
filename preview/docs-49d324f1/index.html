@@ -56,6 +56,10 @@ h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;color:var(--
 .portal-head{padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .portal-head h1{font-size:1.9rem;margin:8px 0 4px}
 .portal-head .sub{color:var(--vn-mut);font-size:1rem}
+.client-name{font-family:Rubik,sans-serif;font-size:1.15rem;font-weight:500;color:var(--vn-teal);margin:12px 0 0;overflow-wrap:anywhere;text-align:right}
+.client-name[hidden]{display:none}
+.client-name bdi{unicode-bidi:isolate}
+.client-name:not([hidden])+h1{margin-top:4px}
 .docs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .doc{padding:22px;display:flex;flex-direction:column;gap:14px}
 .doc .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(184,134,43,.16),rgba(14,159,150,.14));color:var(--vn-gold-d)}
@@ -134,6 +138,7 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
     <div class="card portal-head">
       <div>
         <span class="vn-eyebrow eyebrow">PERSONAL DOCUMENTS</span>
+        <div class="client-name" id="clientName" hidden></div>
         <h1 id="tripTitle"></h1>
         <div class="sub" id="tripSub"></div>
       </div>
@@ -224,6 +229,12 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
   }
 
   function render(){
+    var cn = $("clientName"); cn.textContent = "";
+    if (meta.clientName) {
+      var nm = document.createElement("bdi"); nm.textContent = meta.clientName;
+      cn.appendChild(document.createTextNode("שלום, ")); cn.appendChild(nm);
+      cn.hidden = false;
+    } else { cn.hidden = true; }
     $("tripTitle").textContent = meta.title || "";
     $("tripSub").textContent = meta.subtitle || "";
     var box = $("docs"); box.textContent = "";
@@ -375,6 +386,7 @@ footer.site .en{font-family:Cinzel,serif;letter-spacing:2px;color:var(--vn-gold-
     token = null; meta = null; current = null;
     $("docs").textContent = ""; $("tripTitle").textContent = ""; $("tripSub").textContent = "";
     $("modalTitle").textContent = "";
+    $("clientName").textContent = ""; $("clientName").hidden = true;
     portal.style.display = "none"; lock.style.display = "flex";
     pw.value = ""; clearErr(); pw.focus();
   }
